@@ -1,0 +1,24 @@
+/* Dashboard.css */
+#dashboard-link:hover,
+#manage-employees-link:hover,
+#category-link:hover,
+#profile-link:hover
+
+/* Dashboard.css */
+#menu li:hover {
+    background-color: #D3D3D3;
+     /* Light grey background color on hover */
+  }
+  
+  #menu .nav-link {
+    display: block;
+    padding: 10px; /* Adjust the padding to control the size of the clickable area */
+    margin: 3px 0; /* Adjust the margin to control the space between links */
+    transition: background-color 0.3s; /* Add a smooth transition effect */
+  }
+  
+  
+  #menu .nav-link:hover {
+    background-color: #D3D3D3; /* Light grey background color on hover */
+  }
+

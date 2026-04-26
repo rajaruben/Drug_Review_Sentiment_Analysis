@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Sender</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+      }
+      .container {
+        margin-top: 50px;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        color: #333;
+        margin-bottom: 20px;
+      }
+      label {
+        color: #555;
+      }
+      input[type="email"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        margin-bottom: 20px;
+      }
+      button[type="submit"] {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        transition: background-color 0.3s;
+      }
+      button[type="submit"]:hover {
+        background-color: #0056b3;
+      }
+      .success-message {
+        display: none;
+        margin-top: 20px;
+      }
+      .success-message h2 {
+        color: #28a745;
+      }
+      .success-message p {
+        color: #333;
+        margin-bottom: 20px;
+      }
+      .success-message .text-center button {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        transition: background-color 0.3s;
+      }
+      .success-message .text-center button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="emailFormContainer">
+      <h2 class="text-center">Send Email</h2>
+      <form id="emailForm" action="/send_email" method="post">
+        <div class="form-group">
+          <label for="email_receiver">Receiver Email:</label>
+          <input
+            type="email"
+            id="email_receiver"
+            name="email_receiver"
+            class="form-control"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          Send Email
+        </button>
+      </form>
+    </div>
+
+    <div class="container success-message" id="successMessageContainer">
+      <h2 class="text-center">Success!</h2>
+      <p class="text-center">Credentials have been sent to your email.</p>
+      <div class="message text-center">
+        After receiving credentials in your email, you can chat with doctors by
+        clicking the link below:
+      </div>
+      <br />
+      <div class="text-center">
+        <button class="btn btn-primary" onclick="redirectToTarget()">
+          Click Here
+        </button>
+      </div>
+      <div>
+        <a href="{{ url_for('index') }}">Back to Home</a>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("emailForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault(); // Prevent default form submission
+          var form = event.target;
+
+          // You can perform any additional actions here before submitting the form
+
+          // Now submit the form
+          var formData = new FormData(form);
+          var xhr = new XMLHttpRequest();
+          xhr.open("POST", form.action);
+          xhr.onload = function () {
+            if (xhr.status === 200) {
+              // If the request is successful, display the success message
+              document.getElementById("emailFormContainer").style.display =
+                "none";
+              document.getElementById("successMessageContainer").style.display =
+                "block";
+            } else {
+              // Handle errors if any
+              console.error(xhr.statusText);
+            }
+          };
+          xhr.onerror = function () {
+            // Handle errors if any
+            console.error("Request failed");
+          };
+          xhr.send(formData);
+        });
+
+      function redirectToTarget() {
+        window.open(
+          "https://661149b1ae6860e719bf3c1c--health-chatbot.netlify.app/",
+          "_blank"
+        );
+      }
+    </script>
+  </body>
+</html>
